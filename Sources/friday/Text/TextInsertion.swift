@@ -49,7 +49,7 @@ actor AccessibilityInserter: TextInserter {
         let start = ContinuousClock.now
         // Spacing and case follow the text before the cursor, so every path delivers the same words.
         let selection = target.flatMap(Self.selectedRange)
-        let preceding = target.flatMap { preceding(in: $0, selection: selection) }
+        let preceding = target.flatMap { self.preceding(in: $0, selection: selection) }
         let full = TextShape.fit(dictated, after: preceding, vocabulary: vocabulary)
         // A list keeps its lines only in a field that holds several. Typed text is always one line:
         // a typed newline is a Return key, which sends the message in chat apps.

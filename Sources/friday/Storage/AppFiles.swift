@@ -18,7 +18,7 @@ enum AppFiles {
     /// the mishearings learned for them.
     static func vocabulary() -> (terms: [String], misheard: [(heard: String, term: String)]) {
         // `Vocabulary` drops empty and duplicate entries, and mishearings that equal their term.
-        let entries = entries() ?? []
+        let entries = readEntries() ?? []
         let words = entries.compactMap { $0["right"] as? String }
         return (words, entries.compactMap { e in (e["wrong"] as? String).flatMap { w in (e["right"] as? String).map { (w, $0) } } })
     }
@@ -37,7 +37,7 @@ enum AppFiles {
     private static let dictionaryWrite = Mutex(())
 
     /// Empty when there is no file yet; nil when it cannot be parsed, so it is never overwritten.
-    private static func entries() -> [[String: Any]]? {
+    private static func readEntries() -> [[String: Any]]? {
         guard let data = FileManager.default.contents(atPath: dictionary.path) else { return [] }
         return (try? JSONSerialization.jsonObject(with: data)) as? [[String: Any]]
     }
@@ -51,7 +51,7 @@ enum AppFiles {
     /// replaces the old one, and a new mishearing joins those already known.
     static func add(_ word: Word) {
         dictionaryWrite.withLock { _ in
-            guard let entries = entries() else { return }
+            guard let entries = readEntries() else { return }
             let isSame: ([String: Any]) -> Bool = { ($0["right"] as? String)?.lowercased() == word.id }
             var same = entries.filter(isSame).map { $0.merging(["right": word.term]) { $1 } }
             if same.isEmpty || (word.heard != nil && !same.contains { $0["wrong"] as? String == word.heard }) {
@@ -63,7 +63,7 @@ enum AppFiles {
 
     static func forget(_ word: Word) {
         dictionaryWrite.withLock { _ in
-            guard let entries = entries() else { return }
+            guard let entries = readEntries() else { return }
             write(entries.filter { ($0["right"] as? String)?.lowercased() != word.id })
         }
     }
@@ -73,7 +73,7 @@ enum AppFiles {
     /// fields are kept as they are; a file that cannot be parsed is left alone.
     static func learn(_ term: String, wrong: String? = nil, source: String? = nil) {
         dictionaryWrite.withLock { _ in
-            guard let entries = entries() else { return }
+            guard let entries = readEntries() else { return }
             let known = entries.compactMap { $0["right"] as? String }
             guard !known.contains(where: { $0.caseInsensitiveCompare(term) == .orderedSame }) else { return }
             var entry = ["right": term]

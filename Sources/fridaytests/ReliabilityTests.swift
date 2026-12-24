@@ -48,7 +48,7 @@ private final class StubProvider: URLProtocol, @unchecked Sendable {
         }
         let model = ((try? JSONSerialization.jsonObject(with: data)) as? [String: Any])?["model"] as? String ?? ""
         Self.asked.withLock { $0.append(model) }
-        let reply = Self.replies.withLock { $0[model] } ?? (500, "")
+        let reply = Self.replies.withLock { $0[model] } ?? (status: 500, body: "")
         client?.urlProtocol(self, didReceive: HTTPURLResponse(
             url: request.url!, statusCode: reply.status, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: Data(reply.body.utf8))

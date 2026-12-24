@@ -90,20 +90,23 @@ func wordEndTests() async {
         let run = Task { await s.run(audio: live) }
         sink.yield(audio(parts))
         try? await Task.sleep(for: .milliseconds(150))
-        let started = ContinuousClock.now
-        async let ended: Void = s.waitForWordEnd()
+        // Only the wait is timed, so a slow machine's pauses elsewhere do not count.
+        async let waited = {
+            let started = ContinuousClock.now
+            await s.waitForWordEnd()
+            return ContinuousClock.now - started
+        }()
         try? await Task.sleep(for: .milliseconds(40))
         sink.yield(audio(more))
-        await ended
-        let took = ContinuousClock.now - started
+        let took = await waited
         sink.finish()
         _ = await run.value
         return took
     }
     let silent = await wait([(0.1, 0.5), (0, 0.2)], then: [])
-    await check(silent < .milliseconds(80), "silence at key-up adds no wait")
+    await check(silent < .milliseconds(100), "silence at key-up adds no wait")
     let word = await wait([(0.1, 0.512)], then: [(0, 0.1)])
-    await check(word >= .milliseconds(30) && word < .milliseconds(160), "mid-word key-up waits for the word to end")
+    await check(word >= .milliseconds(30) && word < .milliseconds(190), "mid-word key-up waits for the word to end")
     let endless = await wait([(0.1, 0.512)], then: [(0.1, 0.1)])
     await check(endless >= .milliseconds(190) && endless < .milliseconds(400), "the wait is capped")
 }

@@ -26,7 +26,7 @@ enum AppFiles {
     /// The word list as the dashboard shows it, newest first.
     static func words() -> [Word] {
         var seen = Set<String>()
-        return (entries() ?? []).reversed().compactMap { entry in
+        return (readEntries() ?? []).reversed().compactMap { entry in
             guard let term = entry["right"] as? String, !term.isEmpty, seen.insert(term.lowercased()).inserted else { return nil }
             let heard = entry["wrong"] as? String
             return Word(term: term, heard: heard?.lowercased() == term.lowercased() ? nil : heard)

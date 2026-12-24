@@ -1,6 +1,7 @@
 # Friday
 
-Hold a key, talk, and clean text appears where your cursor is, in any Mac app.
+Friday is a free, open-source dictation app for Mac. Hold <kbd>Fn</kbd>, talk, and let go: clean text appears where your
+cursor is, in any app. [hey-friday.app](https://hey-friday.app)
 
 <img src=".github/dashboard.png" width="560" alt="The Friday window: Ready. Hold Fn to dictate. Recent dictations are listed below.">
 
@@ -60,6 +61,7 @@ anything fails or takes too long, you get the plain transcript.
 | `Sources/FridayCore` | The logic, with no dependencies: pause splitting, text rules, cleanup and its checks, the pill's states |
 | `Sources/friday` | The app: audio, typing into other apps, the pill, the dashboard |
 | `Sources/fridaytests` | The tests, as a plain program so they run without Xcode |
+| `site` | The website at hey-friday.app: plain files, deployed with `npx wrangler deploy` |
 
 ## Contributing
 

@@ -176,6 +176,13 @@ private struct Jobs {
     /// never holds more than one speculative call ahead of a real segment.
     private var discarded: Task<Stage.Ruled, Never>?
 
+    /// Written out because Swift 6.2 makes the implicit one private.
+    init(stage: Stage, ahead: ComposeAhead?, context: Task<DictationContext, Never>) {
+        self.stage = stage
+        self.ahead = ahead
+        self.context = context
+    }
+
     /// A closed segment adopts the speculative job only when it is the identical segment (same
     /// samples, start and speech ranges) in the same place, which means no speech arrived after the
     /// snapshot. Any other close makes the speculation stale.

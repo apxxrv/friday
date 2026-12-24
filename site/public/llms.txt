@@ -1,0 +1,16 @@
+# Friday
+
+> Friday is a free, open-source dictation app for Mac. Hold the Fn key, talk, and let go: clean text appears where the cursor is, in any app. Speech is transcribed on the Mac.
+
+- Price: free. License: MIT. No account or subscription.
+- Requires: a Mac with Apple silicon, macOS 15 or later. There is no Windows, Linux or phone version.
+- Install: built from source with one script. There is no ready-made download yet.
+- Speech model: NVIDIA Parakeet TDT 0.6B v3, running on the Mac through FluidAudio. Audio never leaves the Mac.
+- Optional cleanup: with the user's own Groq API key, text (never audio) is sent to Groq to fix misheard words. Without a key, no text leaves the Mac.
+- Double-tap Fn: corrects the English of selected text. Needs the Groq key.
+- Language: built and tested for English.
+
+## Links
+
+- [Website](https://hey-friday.app/): what it does, privacy, comparison with other Mac dictation apps, questions and answers
+- [Source code and install steps](https://github.com/apxxrv/friday)

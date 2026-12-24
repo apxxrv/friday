@@ -1,0 +1,6 @@
+.build/
+.swiftpm/
+dist/
+.tmp/
+.DS_Store
+CLAUDE.local.md

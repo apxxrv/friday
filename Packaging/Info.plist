@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>Friday</string>
+    <key>CFBundleDisplayName</key>
+    <string>Friday</string>
+    <!-- The Keychain item and the mic and Accessibility grants are tied to this id. -->
+    <key>CFBundleIdentifier</key>
+    <string>com.friday.app</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleExecutable</key>
+    <string>friday</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>15.0</string>
+    <!-- Lives in the pill, not the Dock. -->
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Friday listens while you hold Fn and turns what you say into text.</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+</dict>
+</plist>
